@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Pribadi & Call Center</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg-dark: #0f2027;
+  --bg-dark2: #203a43;
+  --bg-dark3: #2c5364;
+  --bg-light: #f5f5f5;
+  --bg-light2: #e0e0e0;
+  --text-dark: #111;
+  --text-light: #fff;
+  --accent: #ff4b2b;
+}
+
+/* BODY & THEME */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, var(--bg-dark), var(--bg-dark2), var(--bg-dark3));
+  color: var(--text-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  transition: all 0.5s ease;
+}
+body.light {
+  background: linear-gradient(135deg, var(--bg-light), var(--bg-light2));
+  color: var(--text-dark);
+}
+
+/* TRANSISI HALUS GLOBAL */
+h2, h3, h4, p, a, input, button, .card, .profile-card, .article-card, .link-card, .quote, ul, ol, table {
+  transition: all 0.5s ease;
+}
+h2 { margin-bottom: 20px; text-align:center; }
+
+/* LINK LOGIN / REGISTER */
+#loginCard a, #registerCard a {
+  color: #ff416c;
+  text-decoration: none;
+  transition: 0.3s;
+}
+#loginCard a:hover, #registerCard a:hover { opacity: 0.8; }
+
+/* BUTTON */
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white; font-size: 15px; font-weight: bold;
+  cursor: pointer; transition: all 0.3s;
+}
+button:hover { transform: scale(1.05); }
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 30px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  animation: fadeIn 0.6s ease;
+}
+body.light .card {
+  background: rgba(255,255,255,0.85);
+  color: var(--text-dark);
+}
+
+/* INPUT CONTAINER & PASSWORD TOGGLE */
+.input-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 15px;
+}
+.input-container input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 38px 10px 12px;
+  height: 40px;
+  font-size: 14px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+body.light .input-container input {
+  background: rgba(255,255,255,0.9);
+  color: #111;
+}
+.input-container i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #fff;
+}
+body.light .input-container i { color: #111; }
+
+/* HOMEPAGE, BLOG, CALL CENTER */
+.home-container, .blog-container, #callCenterPage, #deskripsiPage { display: none; flex-direction: column; align-items: center; animation: fadeIn 0.6s ease; }
+.blog-container { max-width: 800px; }
+
+/* PROFILE CARD */
+.profile-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  max-width: 400px;
+  margin-bottom: 25px;
+}
+.profile-card img {
+  width: 90px; height: 90px;
+  border-radius: 50%; margin-bottom: 10px;
+  border: 3px solid rgba(255,255,255,0.3);
+}
+body.light .profile-card, body.light .article-card, body.light #callCenterPage .card, body.light #deskripsiPage .card {
+  background: rgba(255,255,255,0.85);
+  color: #111;
+}
+
+/* VIDEO */
+.video-container { width: 100%; max-width: 520px; border-radius: 14px; overflow: hidden; margin: 20px 0; box-shadow: 0 10px 25px rgba(0,0,0,0.6);}
+.video-container iframe { width: 100%; height: 280px; border:none; }
+
+/* LINK CARD */
+.link-card {
+  width: 90%; max-width: 420px;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 15px 20px;
+  margin: 12px 0;
+  border-radius: 14px;
+  display: flex; align-items: center; gap: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+  text-decoration: none; color: #fff;
+}
+.link-card:hover { transform: translateY(-5px); }
+body.light .link-card {
+  background: rgba(255,255,255,0.15);
+  color: #111;
+  border: 1px solid rgba(0,0,0,0.15);
+}
+
+/* QUOTE */
+.quote {
+  margin: 25px 0; font-style: italic; font-size: 18px;
+  text-align: center; color: #ddd;
+  border-left: 4px solid var(--accent); padding-left: 15px;
+}
+body.light .quote { color: #555; }
+
+/* ARTICLES */
+.article-list { display: grid; gap: 15px; margin: 20px 0; width: 100%; max-width: 600px; }
+.article-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); border-radius: 14px; padding: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.35);}
+.article-card h4 { margin-bottom: 5px; }
+.article-card p { font-size: 13px; color: #ccc; }
+body.light .article-card p { color: #333; }
+
+/* CALL CENTER STYLING */
+#callCenterPage .card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+  padding: 30px;
+  transition: all 0.5s ease;
+}
+#callCenterPage .card input {
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  width: 100%;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border: none;
+  transition: all 0.3s;
+}
+body.light #callCenterPage .card input {
+  background: rgba(255,255,255,0.9);
+  color: #111;
+}
+#callCenterPage .card input:focus {
+  outline: none;
+  box-shadow: 0 0 8px var(--accent);
+}
+#callCenterPage button {
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+#callCenterPage button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* DESKRIPSI PAGE */
+#deskripsiPage .card {
+  max-width: 600px;
+  width: 100%;
+  text-align: left;
+  padding: 25px;
+}
+
+/* TABEL */
+#deskripsiPage table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+#deskripsiPage th, #deskripsiPage td {
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 10px;
+  text-align: left;
+}
+body.light #deskripsiPage th, body.light #deskripsiPage td {
+  border: 1px solid rgba(0,0,0,0.2);
+}
+
+/* ANIMASI */
+@keyframes fadeIn { from { opacity:0; transform: translateY(20px);} to { opacity:1; transform: translateY(0);} }
+
+/* THEME TOGGLE */
+.theme-toggle { position: fixed; top: 15px; right: 15px; background: var(--accent); border:none; border-radius:50%; padding:10px; cursor:pointer; color:white; font-size:18px; box-shadow:0 5px 15px rgba(0,0,0,0.3); transition:0.3s; }
+.theme-toggle:hover { transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()"><i class="fa fa-adjust"></i></button>
+
+<!-- LOGIN -->
+<div class="card" id="loginCard">
+  <h2>Login</h2>
+  <div class="input-container">
+    <input type="email" id="loginEmail" placeholder="Email" required>
+  </div>
+  <div class="input-container">
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <i class="fa fa-eye" id="toggleLogin" onclick="togglePassword('loginPassword','toggleLogin')"></i>
+  </div>
+  <button onclick="login()">Masuk</button>
+  <p>Belum punya akun? <a href="#" onclick="showRegister()">Daftar di sini</a></p>
+</div>
+
+<!-- REGISTER -->
+<div class="card" id="registerCard" style="display:none;">
+  <h2>Buat Akun</h2>
+  <div class="input-container"><input type="text" id="firstName" placeholder="Nama Depan" required></div>
+  <div class="input-container"><input type="text" id="lastName" placeholder="Nama Belakang" required></div>
+  <div class="input-container"><input type="email" id="regEmail" placeholder="Email" required></div>
+  <div class="input-container">
+    <input type="password" id="regPassword" placeholder="Password" required>
+    <i class="fa fa-eye" id="toggleReg" onclick="togglePassword('regPassword','toggleReg')"></i>
+  </div>
+  <button onclick="register()">Daftar</button>
+  <p>Sudah punya akun? <a href="#" onclick="showLogin()">Login di sini</a></p>
+</div>
+
+<!-- BERANDA -->
+<div class="home-container" id="homePage">
+  <h2>Selamat Datang di Blog Saya</h2>
+  <p>Halo <span id="homeName"></span>, senang melihatmu kembali!</p>
+  <button onclick="showBlog()">Isi Konten</button>
+  <button onclick="showCallCenter()">Call Center</button>
+  <button onclick="showDeskripsi()">Deskripsi</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<!-- BLOG -->
+<div class="blog-container" id="blogPage">
+  <div class="profile-card">
+    <img src="https://i.pinimg.com/736x/15/25/e0/1525e043bc64145de3cbf7cb194cf2c8.jpg" alt="Foto Profil">
+    <h3 id="Name">MUFLIFAR JUNIARFARRAS</h3>
+    <p>Pecinta teknologi, musik, dan kopi ☕ | Selamat datang di blog pribadi saya!</p>
+  </div>
+
+  <div class="video-container">
+    <iframe src="https://www.youtube.com/embed/cNS72JIULeY?autoplay=0&mute=1" allowfullscreen></iframe>
+  </div>
+
+  <a href="https://www.youtube.com/@mjffarras107" target="_blank" class="link-card">
+    <i class="fab fa-youtube" style="color:#FF0000;"></i>
+    <span>YouTube Saya</span>
+  </a>
+  <a href="https://www.instagram.com/mjf_farras" target="_blank" class="link-card">
+    <i class="fab fa-instagram" style="color:#E4405F;"></i>
+    <span>Instagram Saya</span>
+  </a>
+  <a href="https://www.tiktok.com/@tralalo_id" target="_blank" class="link-card">
+    <i class="fab fa-tiktok" style="color:#00f2ea;"></i>
+    <span>TikTok Saya</span>
+  </a>
+
+  <div class="quote">
+    "Hidup itu sederhana, kita yang membuatnya rumit." – Confucius
+  </div>
+
+  <div class="article-list">
+    <div class="article-card">
+      <h4>Artikel 1: Belajar Coding</h4>
+      <p>Tips sederhana memulai perjalanan coding dari nol sampai bisa bikin proyek nyata.</p>
+    </div>
+    <div class="article-card">
+      <h4>Artikel 2: Musik & Hidup</h4>
+      <p>Kenapa musik bisa menjadi teman terbaik dalam setiap perjalanan hidup.</p>
+    </div>
+  </div>
+
+  <button onclick="showHome()">Kembali ke Beranda</button>
+</div>
+
+<!-- DESKRIPSI PAGE -->
+<div class="blog-container" id="deskripsiPage">
+  <div class="card">
+    <h3>Biodata Diri</h3>
+    <ul>
+      <li>Nama: MUFLIFAR JUNIARFARRAS</li>
+      <li>Usia: 22 Tahun</li>
+      <li>Hobi: Coding, Musik, Kopi</li>
+    </ul>
+
+    <h3>Tujuan Hidup</h3>
+    <table>
+      <tr>
+        <th>No</th>
+        <th>Tujuan Hidup</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Menjadi programmer profesional</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Membahagiakan keluarga</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Terus belajar dan berkembang</td>
+      </tr>
+    </table>
+
+    <button onclick="showHome()">⬅ Kembali ke Beranda</button>
+  </div>
+</div>
+
+<!-- CALL CENTER -->
+<div class="blog-container" id="callCenterPage">
+  <div class="profile-card">
+    <h3>Call Center - Cek URL</h3>
+    <p>Gunakan form di bawah untuk mengecek data URL, tanggal, dan jumlah pengunjung.</p>
+  </div>
+
+  <form action="latihan_form.php" method="post" class="card" style="max-width:500px; width:100%;">
+    <fieldset style="border:none;">
+      <p>
+        <label>🌐 URL Web :</label><br>
+        <input type="url" name="url" placeholder="Masukkan Alamat Web" required>
+      </p>
+      <p>
+        <label>📅 Tanggal Cek :</label><br>
+        <input type="date" name="tanggal" required>
+      </p>
+      <p>
+        <label>👥 Jumlah Pengunjung :</label><br>
+        <input type="number" name="number" min="1" max="100" required>
+      </p>
+      <p>
+        <button type="submit">Kirim</button>
+        <button type="reset" style="background:gray;">Hapus</button>
+      </p>
+    </fieldset>
+  </form>
+
+  <button onclick="showHome()">⬅ Kembali ke Beranda</button>
+</div>
+
+<script>
+/* LOGIN & REGISTER */
+function showRegister(){ document.getElementById("loginCard").style.display="none"; document.getElementById("registerCard").style.display="block";}
+function showLogin(){ document.getElementById("registerCard").style.display="none"; document.getElementById("loginCard").style.display="block";}
+
+function register(){
+  let first = document.getElementById("firstName").value;
+  let last = document.getElementById("lastName").value;
+  let email = document.getElementById("regEmail").value;
+  let pass = document.getElementById("regPassword").value;
+  if(first && last && email && pass){
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPass", pass);
+    localStorage.setItem("userName", first + " " + last);
+    alert("Registrasi berhasil! Silakan login.");
+    showLogin();
+  } else { alert("Harap isi semua data."); }
+}
+
+function login(){
+  let email = document.getElementById("loginEmail").value;
+  let pass = document.getElementById("loginPassword").value;
+  let savedEmail = localStorage.getItem("userEmail");
+  let savedPass = localStorage.getItem("userPass");
+  let name = localStorage.getItem("userName");
+  if(email === savedEmail && pass === savedPass){
+    document.getElementById("loginCard").style.display="none";
+    document.getElementById("registerCard").style.display="none";
+    document.getElementById("homePage").style.display="block";
+    document.getElementById("homeName").innerText = name;
+  } else { alert("Email atau password salah!"); }
+}
+
+/* NAVIGASI */
+function showBlog(){ document.getElementById("homePage").style.display="none"; document.getElementById("blogPage").style.display="flex";}
+function showHome(){ document.getElementById("blogPage").style.display="none"; document.getElementById("callCenterPage").style.display="none"; document.getElementById("deskripsiPage").style.display="none"; document.getElementById("homePage").style.display="block";}
+function showCallCenter(){ document.getElementById("homePage").style.display="none"; document.getElementById("blogPage").style.display="none"; document.getElementById("callCenterPage").style.display="flex";}
+function showDeskripsi(){ document.getElementById("homePage").style.display="none"; document.getElementById("blogPage").style.display="none"; document.getElementById("deskripsiPage").style.display="flex";}
+function logout(){ document.getElementById("homePage").style.display="none"; document.getElementById("blogPage").style.display="none"; document.getElementById("callCenterPage").style.display="none"; document.getElementById("deskripsiPage").style.display="none"; document.getElementById("loginCard").style.display="block";}
+
+/* PASSWORD TOGGLE */
+function togglePassword(inputId, iconId){
+  const input = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  if(input.type === "password"){
+    input.type = "text";
+    icon.classList.remove("fa-eye");
+    icon.classList.add("fa-eye-slash");
+  } else {
+    input.type = "password";
+    icon.classList.remove("fa-eye-slash");
+    icon.classList.add("fa-eye");
+  }
+}
+
+/* THEME TOGGLE */
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
